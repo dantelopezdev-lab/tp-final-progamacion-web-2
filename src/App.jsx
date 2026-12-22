@@ -6,7 +6,7 @@ function App() {
     <div className="app">
       <header className="header">
         <div className="header-content">
-          <h1 className="logo">📬 Contacto</h1>
+          <h1 className="logo">UPATECO SALTA</h1>
           <nav>
             <a href="#contact">Contacto</a>
             <a href="#map">Ubicación</a>
