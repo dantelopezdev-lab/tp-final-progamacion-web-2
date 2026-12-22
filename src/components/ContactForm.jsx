@@ -39,7 +39,7 @@ export default function ContactForm() {
         <p>Completá el formulario y te respondemos a la brevedad.</p>
       </div>
 
-      <form ref={form} onSubmit={handleSubmit} className="contact-form" noValidate>
+      <form ref={form} onSubmit={handleSubmit} className="contact-form">
         <div className="form-group">
           <label htmlFor="user_name">Nombre completo</label>
           <input
