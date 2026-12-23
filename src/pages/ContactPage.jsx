@@ -1,25 +1,21 @@
-import ContactForm from '../components/ContactForm'
 import MapEmbed from '../components/MapEmbed'
 import './ContactPage.css'
 
 export default function ContactPage() {
   return (
-    <section className="contact-page">
-      {/* Hero banner */}
+    <section className="location-page" id="inicio">
       <div className="hero">
         <div className="hero-content">
-          <h1>Ponete en contacto con nosotros</h1>
+          <p className="hero-eyebrow">UNIVERSIDAD UPATECO · SALTA</p>
+          <h1>Encontrá UPATECO en el mapa</h1>
           <p>
-            ¿Tenés alguna consulta sobre la oferta académica, inscripciones o
-            actividades universitarias? Completá el formulario o visitanos en
-            nuestra sede.
+            Explorá la ubicación de la Universidad Provincial de Administración,
+            Tecnología y Oficios de Salta.
           </p>
         </div>
       </div>
 
-      {/* Main content: form + map side by side */}
-      <div className="contact-layout">
-        <ContactForm />
+      <div className="location-content">
         <MapEmbed />
       </div>
     </section>

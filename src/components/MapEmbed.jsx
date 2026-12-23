@@ -1,57 +1,43 @@
 import './MapEmbed.css'
 
-// Universidad Upateco – Tartagal, Salta, Argentina
-// Coordenadas: -22.5165, -63.7993
-const MAP_SRC =
-  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3691.4!2d-63.80158!3d-22.51650!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x941dd8c2fa7b6f2b%3A0x55c3a2d3e5f2a1b0!2sUniversidad%20UPATECO!5e0!3m2!1ses!2sar!4v1699000000000!5m2!1ses!2sar'
+const MAP_SRC = 'https://www.google.com/maps?q=UPATECO%20Salta&output=embed'
+const MAP_LINK = 'https://maps.app.goo.gl/P3vnJ1sxSzDc5GSj9?g_st=aw'
 
 export default function MapEmbed() {
   return (
-    <div className="map-wrapper" id="map">
+    <section className="map-wrapper" id="map" aria-labelledby="map-title">
       <div className="map-header">
-        <h2>Nuestra ubicación</h2>
-        <p>
-          <span className="map-pin">📍</span>
-          Universidad Upateco · Tartagal, Salta, Argentina
-        </p>
+        <div>
+          <p className="map-eyebrow">UBICACIÓN</p>
+          <h2 id="map-title">Universidad UPATECO</h2>
+          <p className="map-description">
+            Salta, Argentina · Mapa interactivo
+          </p>
+        </div>
       </div>
 
       <div className="map-container">
         <iframe
-          title="Ubicación Universidad Upateco"
+          title="Mapa de la Universidad UPATECO en Salta"
           src={MAP_SRC}
-          width="100%"
-          height="100%"
-          style={{ border: 0 }}
           allowFullScreen
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
         />
       </div>
 
-      <div className="map-info">
-        <div className="info-item">
-          <span className="info-icon">🏛️</span>
-          <div>
-            <strong>Universidad Upateco</strong>
-            <span>Tartagal, Salta</span>
-          </div>
-        </div>
-        <div className="info-item">
-          <span className="info-icon">🕐</span>
-          <div>
-            <strong>Horario de atención</strong>
-            <span>Lun – Vie: 8:00 – 20:00</span>
-          </div>
-        </div>
-        <div className="info-item">
-          <span className="info-icon">📞</span>
-          <div>
-            <strong>Teléfono</strong>
-            <span>+54 3875-569961</span>
-          </div>
-        </div>
+      <div className="map-footer">
+        <p>Universidad Provincial de Administración, Tecnología y Oficios</p>
+        <a
+          className="map-link"
+          href={MAP_LINK}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Abrir ubicación exacta en Google Maps
+          <span aria-hidden="true">↗</span>
+        </a>
       </div>
-    </div>
+    </section>
   )
 }

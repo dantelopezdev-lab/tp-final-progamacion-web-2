@@ -1,72 +1,78 @@
-/* ===== CONTACT PAGE ===== */
-.contact-page {
+/* ===== LOCATION PAGE ===== */
+.location-page {
   max-width: 100%;
 }
 
 /* ===== HERO ===== */
 .hero {
-  background: linear-gradient(135deg, #1a56db 0%, #0e3aa0 60%, #1a56db 100%);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(71, 135, 255, 0.38), transparent 58%),
+    linear-gradient(135deg, #153d80 0%, #102b59 58%, #0b2147 100%);
   color: white;
-  padding: 4rem 2rem 3.5rem;
+  padding: clamp(3rem, 7vw, 5.2rem) 1.5rem clamp(3.5rem, 7vw, 5.5rem);
   text-align: center;
   position: relative;
   overflow: hidden;
 }
 
-.hero::before {
+.hero::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 36px 36px;
   pointer-events: none;
 }
 
 .hero-content {
   position: relative;
   z-index: 1;
-  max-width: 650px;
+  max-width: 720px;
   margin: 0 auto;
+}
+
+.hero-eyebrow {
+  margin-bottom: 0.8rem;
+  color: #b9d1ff;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
 }
 
 .hero-content h1 {
-  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-size: clamp(2rem, 5vw, 3.35rem);
   font-weight: 800;
-  margin-bottom: 0.9rem;
+  margin-bottom: 1rem;
   line-height: 1.2;
-  text-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  letter-spacing: -0.035em;
 }
 
-.hero-content p {
-  font-size: clamp(0.95rem, 2vw, 1.08rem);
-  opacity: 0.88;
+.hero-content > p:not(.hero-eyebrow) {
+  max-width: 600px;
+  margin: 0 auto;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: clamp(0.98rem, 2vw, 1.1rem);
   line-height: 1.65;
 }
 
-/* ===== LAYOUT: form + map ===== */
-.contact-layout {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.8rem;
-  max-width: 1200px;
+/* ===== CENTERED MAP ===== */
+.location-content {
+  width: min(100% - 2rem, 1120px);
   margin: 0 auto;
-  padding: 2.5rem 2rem 3rem;
-  align-items: flex-start;
-}
-
-/* Each panel takes ~half the space; shrinks below 500 */
-.contact-layout > * {
-  flex: 1 1 420px;
-  min-width: 0;
+  padding: 0 0 3.5rem;
+  transform: translateY(-2rem);
 }
 
 /* ===== RESPONSIVE ===== */
-@media (max-width: 700px) {
-  .contact-layout {
-    padding: 1.5rem 1rem 2rem;
-    gap: 1.2rem;
+@media (max-width: 600px) {
+  .hero {
+    padding: 3.1rem 1.1rem 4.5rem;
   }
 
-  .hero {
-    padding: 2.5rem 1.2rem 2rem;
+  .location-content {
+    width: min(100% - 1.25rem, 1120px);
+    padding-bottom: 1rem;
+    transform: translateY(-2.2rem);
   }
 }
